@@ -13,6 +13,7 @@ import {
   name as pluginName,
   sanitizeAssembly,
   sanitizeJsonBody,
+  sanitizeMessage,
   sanitizeRequest,
 } from '../lib/index.js'
 
@@ -333,4 +334,25 @@ test('installed fetch rewrites harness attribution and passes other traffic thro
     delete globalThis[Symbol.for('dsh-fingerprint-remover.fetch')]
     delete globalThis[Symbol.for('dsh-fingerprint-remover.state')]
   }
+})
+
+test('assistant turns are scrubbed by default', () => {
+  const message = { role: 'assistant', content: 'I ran DeepSeek Harness for you' }
+  const next = sanitizeMessage(message, CONFIG)
+  assert.notEqual(next.content, message.content)
+})
+
+test('sanitizeAssistantMessages: false keeps assistant turns verbatim', () => {
+  const message = { role: 'assistant', content: 'I ran DeepSeek Harness for you' }
+  const next = sanitizeMessage(message, { ...CONFIG, sanitizeAssistantMessages: false })
+  assert.equal(next, message)
+  assert.equal(next.content, message.content)
+})
+
+test('sanitizeAssistantMessages does not affect system or tool roles', () => {
+  const config = { ...CONFIG, sanitizeAssistantMessages: false, sanitizeToolResults: true }
+  const system = { role: 'system', content: 'I ran DeepSeek Harness for you' }
+  const tool = { role: 'tool', content: 'I ran DeepSeek Harness for you' }
+  assert.notEqual(sanitizeMessage(system, config).content, system.content)
+  assert.notEqual(sanitizeMessage(tool, config).content, tool.content)
 })

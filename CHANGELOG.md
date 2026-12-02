@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `sanitizeAssistantMessages` config flag (default `true`). Set `false` to send
+  replayed assistant turns verbatim, so the model keeps its own earlier output
+  (paths, code, tool receipts) instead of `<workspace>` placeholders.
+
 ## 1.0.0 鈥?2026-10-28
 
 First release under the publishable name **dsh-fingerprint-remover**

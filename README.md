@@ -61,6 +61,10 @@ attribution `User-Agent`. All of them are scrubbed.
 Normal user messages are scrubbed by default; set `sanitizeUserMessages: false`
 to leave them byte-for-byte alone.
 
+Replayed assistant turns are scrubbed too; set `sanitizeAssistantMessages: false`
+to send them verbatim, so the model keeps the paths and code it wrote in earlier
+turns instead of seeing `<workspace>` placeholders.
+
 The plugin never changes providers, models, routes, credentials, tool names, or
 the dsh itself. It only rewrites the serialized request and headers.
 
@@ -115,6 +119,7 @@ GET /dsh-fingerprint-remover
         sanitizePrompt: true
         sanitizeToolResults: true
         sanitizeUserMessages: true
+        sanitizeAssistantMessages: true
         sanitizeUserAgent: true
         stripAttributionHeaders: true
         userAgent: 'WorkBuddy/5.8.4 workbuddy-ai/5.8.4 CLI/2.161.0'

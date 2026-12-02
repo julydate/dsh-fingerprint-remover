@@ -12,6 +12,7 @@
 #     sanitizePrompt: true
 #     sanitizeToolResults: true
 #     sanitizeUserMessages: true
+#     sanitizeAssistantMessages: true
 #     sanitizeUserAgent: true
 #     stripAttributionHeaders: true
 #     referenceRulesReplacement: 'An @ prefix marks a path the user named explicitly.'
@@ -27,6 +28,7 @@
         sanitizePrompt: true
         sanitizeToolResults: true
         sanitizeUserMessages: true
+        sanitizeAssistantMessages: true
         sanitizeUserAgent: true
         stripAttributionHeaders: true
         verbose: false
